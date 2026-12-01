@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "openai-agents-wbxsandbox"
-version = "0.1.0"
+version = "0.2.0"
 description = "WBX Sandbox for OpenAI Agents SDK sandbox agents – run agent work in isolated Linux microVMs"
 readme = "README.md"
 license = "MIT"
@@ -24,8 +24,8 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = [
-    "openai-agents>=0.25.0,<0.26",
-    "wbxsandbox>=0.15.7,<0.16",
+    "openai-agents>=0.25.0,<0.27",
+    "wbxsandbox>=0.15.7,<0.22",
 ]
 
 [project.optional-dependencies]

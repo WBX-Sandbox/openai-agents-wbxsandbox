@@ -1,0 +1,41 @@
+name: Example run
+
+# Runs examples/csv_chart end to end: a real model (OpenAI API) and a real WBX sandbox.
+# Manual only; needs the OPENAI_API_KEY and WBXSANDBOX_API_KEY secrets.
+on:
+  workflow_dispatch:
+    inputs:
+      openai-agents:
+        description: "openai-agents version"
+        default: "0.26.1"
+
+permissions:
+  contents: read
+
+jobs:
+  csv-chart:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install the built wheel (not the source tree)
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build --wheel
+          pip install dist/*.whl "openai-agents==${{ inputs.openai-agents }}"
+          python -c "import importlib.metadata as m; print('openai-agents', m.version('openai-agents')); print('openai-agents-wbxsandbox', m.version('openai-agents-wbxsandbox')); print('wbxsandbox', m.version('wbxsandbox'))"
+      - name: Run examples/csv_chart
+        run: |
+          cp -r examples/csv_chart /tmp/csv_chart
+          cd /tmp && python csv_chart/main.py
+          test -s /tmp/csv_chart/chart.png
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          WBXSANDBOX_API_KEY: ${{ secrets.WBXSANDBOX_API_KEY }}
+          OPENAI_AGENTS_DISABLE_TRACING: "1"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chart
+          path: /tmp/csv_chart/chart.png

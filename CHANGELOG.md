@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 – 2026-12-01
+
+- Supports `openai-agents` 0.26 (`>=0.25.0,<0.27`); tested with 0.25.0 and 0.26.1.
+- Allows `wbxsandbox` up to 0.21 (`>=0.15.7,<0.22`).
+- Docs: running programs now continue after a sleeping sandbox wakes up (files are always kept).
+- CI: offline tests on both supported SDK minor versions; a manual workflow runs the
+  `csv_chart` example end to end against the live service.
+
 ## 0.1.0 – 2026-11-18
 
 First release.

@@ -70,8 +70,8 @@ sandbox when the run ends.
 
 | Package | Tested range |
 | --- | --- |
-| `openai-agents` | `>=0.25.0,<0.26` |
-| `wbxsandbox` | `>=0.15.7,<0.16` |
+| `openai-agents` | `>=0.25.0,<0.27` (0.25.x and 0.26.x) |
+| `wbxsandbox` | `>=0.15.7,<0.22` |
 | Python | 3.10 – 3.13 |
 
 The integration uses the SDK's sandbox provider interface, which is still evolving, so the
@@ -117,8 +117,8 @@ Network settings can only make your account's policy stricter, never looser.
 options = WBXSandboxClientOptions(name="report-builder", on_exit="sleep")
 ```
 
-After the run the sandbox falls asleep instead of being deleted: files are kept, running
-programs stop and compute is not billed. The next run with the same `name` (or a resume from
+After the run the sandbox falls asleep instead of being deleted: files and running programs are
+kept and compute is not billed (if the memory cannot be restored, only the files are). The next run with the same `name` (or a resume from
 saved run state) wakes it up in a few seconds and continues in the same workspace. Sleeping
 sandboxes are kept for the retention time of your plan.
 
@@ -179,7 +179,8 @@ machine of the application.
   get end-of-file and `write_stdin` only accepts empty input (poll) or Ctrl-C (`\x03`).
 * Command output is captured as UTF-8 text (invalid bytes are replaced) and limited to 16 MB per
   stream. Use file reads for binary data.
-* Background processes stop when the sandbox falls asleep; files are kept.
+* Background processes usually continue after the sandbox wakes up; files are always kept. If the
+  sandbox's memory cannot be restored, it starts with its files only.
 
 ## Examples
 
