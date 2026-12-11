@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1 – 2026-12-11
+
+- Supports `openai-agents` 0.27 (`>=0.25.0,<0.28`); offline and live tests pass with 0.25.0,
+  0.26.2 and 0.27.0.
+- Allows every `wbxsandbox` 0.x from 0.15.7 (`>=0.15.7,<1`), so a new SDK release no longer
+  conflicts with this package. Tested with `wbxsandbox` 0.21.0 and 0.24.0.
+
 ## 0.2.0 – 2026-12-01
 
 - Supports `openai-agents` 0.26 (`>=0.25.0,<0.27`); tested with 0.25.0 and 0.26.1.

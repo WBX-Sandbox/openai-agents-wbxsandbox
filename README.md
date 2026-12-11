@@ -70,8 +70,8 @@ sandbox when the run ends.
 
 | Package | Tested range |
 | --- | --- |
-| `openai-agents` | `>=0.25.0,<0.27` (0.25.x and 0.26.x) |
-| `wbxsandbox` | `>=0.15.7,<0.22` |
+| `openai-agents` | `>=0.25.0,<0.28` (0.25.x, 0.26.x and 0.27.x) |
+| `wbxsandbox` | `>=0.15.7,<1` |
 | Python | 3.10 – 3.13 |
 
 The integration uses the SDK's sandbox provider interface, which is still evolving, so the

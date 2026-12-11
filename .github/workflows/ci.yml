@@ -22,7 +22,7 @@ jobs:
       fail-fast: false
       matrix:
         python: ["3.10", "3.11", "3.12", "3.13"]
-        sdk: ["0.25.*", "0.26.*"]
+        sdk: ["0.25.*", "0.26.*", "0.27.*"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -48,7 +48,7 @@ jobs:
           v=$(python -c "import importlib.metadata as m; print(m.version('openai-agents'))")
           echo "openai-agents $v"
           case "$v" in
-            0.25.*|0.26.*) echo "still on a tested minor version" ;;
+            0.25.*|0.26.*|0.27.*) echo "still on a tested minor version" ;;
             *) echo "::warning title=New openai-agents release::openai-agents $v is out – run the live tests and raise the pin in pyproject.toml" ;;
           esac
       - run: pytest -q
