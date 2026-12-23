@@ -38,6 +38,7 @@ from agents.sandbox.errors import (
     WorkspaceWriteTypeError,
 )
 from agents.sandbox.manifest import Manifest
+from agents.sandbox.session import runtime_helpers
 from agents.sandbox.session.base_sandbox_session import BaseSandboxSession
 from agents.sandbox.session.dependencies import Dependencies
 from agents.sandbox.session.manager import Instrumentation
@@ -50,10 +51,7 @@ from agents.sandbox.session.pty_types import (
     process_id_to_prune_from_meta,
     resolve_pty_write_yield_time_ms,
 )
-from agents.sandbox.session.runtime_helpers import (
-    RESOLVE_WORKSPACE_PATH_HELPER,
-    RuntimeHelperScript,
-)
+from agents.sandbox.session.runtime_helpers import RuntimeHelperScript
 from agents.sandbox.session.sandbox_client import BaseSandboxClient, BaseSandboxClientOptions
 from agents.sandbox.session.sandbox_session import SandboxSession
 from agents.sandbox.session.sandbox_session_state import SandboxSessionState
@@ -685,7 +683,10 @@ class WBXSandboxSession(BaseSandboxSession):
     # ------------------------------------------------------------------ files
 
     def _runtime_helpers(self) -> tuple[RuntimeHelperScript, ...]:
-        return (RESOLVE_WORKSPACE_PATH_HELPER,)
+        # Up to 0.27 the SDK installs its path resolver in the VM; since 0.28 it runs the
+        # resolver inline and the helper no longer exists.
+        helper = getattr(runtime_helpers, "RESOLVE_WORKSPACE_PATH_HELPER", None)
+        return () if helper is None else (helper,)
 
     async def _validate_path_access(self, path: Path | str, *, for_write: bool = False) -> Path:
         # Resolves symlinks inside the VM, so paths cannot escape the workspace.
