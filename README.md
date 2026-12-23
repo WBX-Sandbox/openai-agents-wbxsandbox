@@ -70,7 +70,7 @@ sandbox when the run ends.
 
 | Package | Tested range |
 | --- | --- |
-| `openai-agents` | `>=0.25.0,<0.28` (0.25.x, 0.26.x and 0.27.x) |
+| `openai-agents` | `>=0.25.0,<0.30` (0.25.x to 0.29.x) |
 | `wbxsandbox` | `>=0.15.7,<1` |
 | Python | 3.10 – 3.13 |
 

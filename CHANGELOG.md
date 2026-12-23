@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.2 – 2026-12-23
+
+- Supports `openai-agents` 0.28 and 0.29 (`>=0.25.0,<0.30`). 0.28 removed an internal helper
+  that this package imported, so the package failed to import with it.
+
 ## 0.2.1 – 2026-12-11
 
 - Supports `openai-agents` 0.27 (`>=0.25.0,<0.28`); offline and live tests pass with 0.25.0,
